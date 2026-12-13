@@ -2002,3 +2002,115 @@ main {
     }
 
 }
+/* =================================
+   FIX DEFENCE ANIMATION OVERLAPPING
+   ================================= */
+
+.defence-page .defence-arena {
+    height: auto;
+    min-height: calc(100svh - 110px);
+
+    display: grid;
+    grid-template-rows: auto auto auto auto;
+
+    gap: 20px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+/* Control the animation stage */
+
+.defence-page .defence-stage {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 3fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: 20px;
+}
+
+/* Prevent the SVG from overflowing */
+
+.defence-page .defence-stage #defence-scene {
+    display: block;
+
+    width: 100%;
+    height: clamp(180px, 40vh, 420px);
+
+    min-height: 0;
+    max-width: 100%;
+
+    overflow: hidden;
+}
+
+/* Balance both side panels */
+
+.defence-page .defence-side {
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px 15px;
+}
+
+/* Keep the explanation below the animation */
+
+.defence-page .defence-status {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 0;
+    margin: 0;
+
+    padding: 12px 0;
+
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Replay and Explore buttons */
+
+.defence-page .defence-lesson-actions {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Smaller screens */
+
+@media (max-width: 800px) {
+
+    .defence-page .defence-arena {
+        min-height: 0;
+        padding: 15px;
+    }
+
+    .defence-page .defence-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .defence-page .defence-stage #defence-scene {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        height: auto;
+        aspect-ratio: 2 / 1;
+    }
+
+    .defence-page .defence-side {
+        height: auto;
+        padding: 12px;
+    }
+
+}
