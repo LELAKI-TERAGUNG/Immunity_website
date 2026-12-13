@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>First Defence Mechanisms | Immunity</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="script.js" defer></script>
+  </head>
+
+  <body class="page-inner">
+    <!-- WEBSITE HEADER -->
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Immunity home">
+          <img class="logo" src="assets/logo.svg" alt="" />
+
+          <span class="brand-reveal">
+            <span class="brand-name"> IMMUNITY </span>
+          </span>
+        </a>
+
+        <span class="header-note"> CHAPTER 11 / BIOLOGY </span>
+      </div>
+    </header>
+
+    <!-- MAIN LEARNING PAGE -->
+
+    <main id="main">
+      <section class="learning lesson-page">
+        <div class="lesson-heading">
+          <h1>First Line of Defence</h1>
+        </div>
+
+        <div class="lesson-layout">
+          <!-- LEFT SIDE: PORTRAIT VIDEO -->
+
+          <div class="lesson-video-panel">
+            <video
+              id="first-defence-video"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              <source src="assets/first-defence-video.mp4" type="video/mp4" />
+
+              Your browser does not support video playback.
+            </video>
+
+            <button id="replay-lesson" class="primary-button" type="button">
+              ↻ REPLAY VIDEO
+            </button>
+          </div>
+
+          <!-- RIGHT SIDE: CHECKLIST -->
+
+          <div class="lesson-checklist" id="first-defence-checklist">
+            <h2>Check your understanding.</h2>
+
+            <p class="lesson-instruction">
+              Check all the boxes to proceed to the next step. Make sure you
+              understand all the concepts. If you are unsure, replay the video.
+            </p>
+
+            <p class="check-reminder">Only check if you understand.</p>
+
+            <!-- PHYSICAL DEFENCE -->
+
+            <!-- PHYSICAL DEFENCE -->
+
+            <fieldset class="check-group">
+              <legend>1. Physical Defence</legend>
+
+              <label class="check-item">
+                <input type="checkbox" />
+                <span>SKIN</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" />
+                <span>MUCOUS MEMBRANE</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" />
+                <span>MECHANISM OF BLOOD CLOTTING</span>
+              </label>
+            </fieldset>
+
+            <!-- CHEMICAL DEFENCE -->
+
+            <fieldset class="check-group">
+              <legend>2. Chemical Defence</legend>
+
+              <label class="check-item">
+                <input type="checkbox" />
+                <span>LYSOZYME</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" />
+                <span>MUCOUS MEMBRANE</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" />
+                <span>HYDROCHLORIC ACID</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" />
+                <span>SEBUM AND SWEAT (IN SKIN)</span>
+              </label>
+            </fieldset>
+
+            <!-- LEARNING PROGRESS -->
+
+            <div class="lesson-progress">
+              <div class="progress-information">
+                <span>Learning progress</span>
+
+                <span id="progress-count"> 0 / 7 </span>
+              </div>
+
+              <progress
+                id="lesson-progress-bar"
+                aria-label="Learning progress"
+                value="0"
+                max="7"
+              ></progress>
+            </div>
+
+            <!-- LOCKED MESSAGE -->
+
+            <p id="lesson-lock-message" aria-live="polite">
+              🔒 Complete all the boxes to unlock the quiz.
+            </p>
+
+            <!-- HIDDEN NEXT BUTTON -->
+
+            <div id="next-defence" hidden>
+              <p class="completion-message" role="status">
+                ✓ All concepts completed!
+              </p>
+
+              <a href="first-defence-quiz.html" class="primary-button">
+                TEST YOURSELF →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+
+        <div class="defence-actions">
+          <a href="first-defence.html" class="primary-button"> ← BACK </a>
+
+          <a href="index.html" class="primary-button"> HOME </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="site-footer">
+      <span>IMMUNITY IN HUMANS</span>
+
+      <button type="button" class="sound-toggle" aria-pressed="true">
+        Sound: on
+      </button>
+    </footer>
+  </body>
+</html>

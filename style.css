@@ -1,0 +1,2004 @@
+/* 1. Shared colours and accessibility */
+:root {
+  --dark: #230300;
+  --deep: #100201;
+  --red: #c80003;
+  --peach: #ffbe87;
+  --ivory: #fff3da;
+  --text: #e4ccc0;
+  --line: #ffbe8726;
+  --max: 1440px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--ivory);
+  background: var(--deep);
+  font:
+    400 18px/1.6 Arial,
+    Helvetica,
+    sans-serif;
+  min-height: 100vh;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+main {
+  min-height: calc(100vh - 70px);
+}
+/* 2. Shared header: logo stays still, only the name slides out */
+.site-header {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(#120201, #260703);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  width: min(100%, var(--max));
+  margin: auto;
+  min-height: 62px;
+  padding: 8px 5.8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  width: 46px;
+  height: 46px;
+  flex: none;
+}
+.brand-reveal {
+  overflow: hidden;
+}
+.brand-name {
+  display: block;
+  color: #fff0e2;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.23em;
+}
+.is-animated .brand-name {
+  animation: wordReveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+@keyframes wordReveal {
+  from {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.header-note {
+  font:
+    14px/1.4 "Courier New",
+    monospace;
+  color: var(--peach);
+}
+/* 3. Full-width cinematic hero, matched to the supplied reference */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 77% 45%,
+    #71231e 0%,
+    #3b0b08 36%,
+    #1b0402 68%,
+    #100201 100%
+  );
+  min-height: 528px;
+  display: grid;
+  align-items: center;
+}
+.hero::before,
+.learning::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/background-elements.svg") center/cover no-repeat;
+  opacity: 0.38;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-inner {
+  position: relative;
+  width: min(100%, var(--max));
+  margin: auto;
+  padding: 60px 6.25% 57px;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  align-items: center;
+  min-height: 528px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+.eyebrow {
+  font:
+    700 14px/1.5 "Courier New",
+    monospace;
+  letter-spacing: 0.19em;
+  color: var(--peach);
+  margin: 0 0 26px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: "Arial Black", "DejaVu Sans", Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-size: clamp(48px, 7.8vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: #f7f3ef;
+  margin: 0 0 30px;
+}
+.hero h1 span {
+  display: block;
+  color: var(--peach);
+  white-space: nowrap;
+}
+.hero-subtitle,
+.hero-text {
+  font-size: clamp(18px, 1.65vw, 23px);
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0;
+}
+.hero-subtitle {
+  font-weight: 600;
+}
+.hero-text {
+  margin: 3px 0 34px;
+}
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 61px;
+  padding: 16px 24px;
+  background: var(--peach);
+  color: var(--dark);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  font-weight: 900;
+  clip-path: polygon(0 0, 94% 0, 100% 23%, 100% 100%, 6% 100%, 0 77%);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.primary-button:hover {
+  background: #ffe0bd;
+  transform: translateY(-3px);
+}
+.primary-button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px #fff;
+}
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  transform: translateX(3%);
+}
+.hero-halo {
+  position: absolute;
+  inset: 2%;
+  background: radial-gradient(circle, #ff52452b, transparent 67%);
+  filter: blur(12px);
+}
+.orbit-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.orbit-dots {
+  transform-origin: 210px 210px;
+  animation: spin 38s linear infinite;
+}
+.dust {
+  animation: float 7s ease-in-out infinite;
+}
+.hero-virus {
+  position: relative;
+  width: 58%;
+  filter: drop-shadow(0 10px 12px #10020188);
+  animation: float 4s ease-in-out infinite;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff4;
+  background: #100201;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.scroll-cue:hover {
+  background: #59120e;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+/* 4. Overview and induction mission selection */
+.overview {
+  scroll-margin-top: 20px;
+  background: #1c1514;
+  border: 1px solid #fff1;
+  border-radius: 30px 30px 0 0;
+  padding: 48px 6.25% 55px;
+}
+.overview h2,
+.page-intro h1,
+.topic h1 {
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+.overview-grid,
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: var(--max);
+  margin: 28px auto 0;
+}
+.overview-card,
+.mission-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #3c0d09, #1a0503);
+  border-radius: 14px;
+  padding: 24px;
+}
+.number {
+  font:
+    700 25px "Courier New",
+    monospace;
+  color: var(--peach);
+}
+.overview-card h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 18px 0 10px;
+}
+.overview-card p,
+.mission-card p,
+.page-intro p,
+.topic-description {
+  color: var(--text);
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+}
+.learning {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 62px);
+  padding: 32px 6.25% 64px;
+  background: radial-gradient(
+    ellipse at 70% 25%,
+    #4d100c,
+    #230300 55%,
+    #100201
+  );
+}
+.back-link {
+  display: inline-block;
+  color: var(--peach);
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+.page-intro {
+  max-width: var(--max);
+  margin: auto;
+  padding: 0 0 12px;
+}
+.page-intro h1 {
+  color: #fff3da;
+}
+.mission-card {
+  --accent: #ff756e;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+  min-height: 400px;
+}
+.antigen {
+  --accent: #ffd36a;
+}
+.antibody {
+  --accent: #fff3da;
+}
+.mission-card:hover,
+.mission-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 40px #0005;
+}
+.mission-card .eyebrow {
+  margin-bottom: 4px;
+}
+.mission-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  margin: 8px 0 18px;
+}
+.mission-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  height: 170px;
+  border: 1px dashed var(--accent);
+  opacity: 0.35;
+  border-radius: 50%;
+  box-shadow: 0 0 50px -8px var(--accent);
+}
+.mission-art img {
+  width: 140px;
+  max-height: 160px;
+  object-fit: contain;
+  animation: float 5s ease-in-out infinite;
+}
+.mission-card:hover .mission-art img {
+  filter: drop-shadow(0 0 12px var(--accent));
+}
+.mission-card h2 {
+  font-size: 26px;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+.mission-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: auto;
+  color: var(--peach);
+  font:
+    700 15px/1.3 "Courier New",
+    monospace;
+  letter-spacing: 0.12em;
+}
+.mission-card p {
+  margin-bottom: 24px;
+}
+.topic-content {
+  text-align: center;
+  max-width: 760px;
+  margin: auto;
+  --accent: #ff756e;
+}
+.topic-content.antigen {
+  --accent: #ffd36a;
+}
+.topic-content.antibody {
+  --accent: #fff3da;
+}
+.topic-content .eyebrow {
+  margin-bottom: 12px;
+}
+.topic-art {
+  min-height: 260px;
+  margin: 20px 0;
+}
+.topic-art::before {
+  width: 230px;
+  height: 230px;
+}
+.topic-art img {
+  width: 195px;
+  max-height: 210px;
+}
+.topic-description {
+  font-size: clamp(20px, 2.2vw, 25px);
+  color: #fff0e6;
+  margin: 0 auto 34px;
+  max-width: 660px;
+}
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 6.25%;
+  border-top: 1px solid var(--line);
+  background: var(--deep);
+  font:
+    13px "Courier New",
+    monospace;
+  color: var(--peach);
+}
+.sound-toggle {
+  background: none;
+  color: var(--peach);
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  border-radius: 5px;
+}
+/* 5. Page transitions: JS adds/removes these classes */
+.page-enter {
+  animation: pageIn 0.38s ease-out both;
+}
+.page-leave {
+  animation: pageOut 0.25s ease-in both;
+  pointer-events: none;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pageOut {
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+/* 6. Responsive layout and reduced motion */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 57% 43%;
+    padding-inline: 5%;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 7.5vw, 70px);
+  }
+  .mission-grid,
+  .overview-grid {
+    gap: 12px;
+  }
+  .mission-card,
+  .overview-card {
+    padding: 18px;
+  }
+  .mission-card h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 680px) {
+  .header-inner {
+    padding: 8px 5%;
+  }
+  .header-note {
+    font-size: 10px;
+    max-width: 100px;
+    text-align: right;
+  }
+  .brand-name {
+    font-size: 16px;
+    letter-spacing: 0.14em;
+  }
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 42px 6% 75px;
+    gap: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 10.2vw, 68px);
+    margin-bottom: 24px;
+  }
+  .hero-copy .eyebrow {
+    margin-bottom: 20px;
+  }
+  .hero-text {
+    margin-bottom: 24px;
+  }
+  .hero-visual {
+    width: min(100%, 340px);
+    margin: 0 auto;
+    transform: none;
+  }
+  .scroll-cue {
+    bottom: 16px;
+  }
+  .mission-grid,
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .mission-card {
+    min-height: 350px;
+  }
+  .learning {
+    padding: 24px 6% 48px;
+  }
+  .primary-button {
+    font-size: 14px;
+    padding: 16px 18px;
+  }
+  .site-footer {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .page-leave {
+    pointer-events: auto;
+  }
+}
+/* ==========================
+   INDUCTION SET IMPROVEMENTS
+   ========================== */
+
+/* Balance all three cards */
+.mission-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+/* Centre the content inside each card */
+.mission-card {
+  text-align: center;
+  min-height: 360px;
+  padding: 28px;
+}
+
+/* Consistent illustration dimensions */
+.mission-card .mission-art {
+  width: 100%;
+  height: 190px;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mission-card .mission-art img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+/* Consistent heading alignment */
+.mission-card h2 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* Consistent description spacing */
+.mission-card p {
+  margin: 0 0 24px;
+  min-height: 60px;
+}
+
+/* Align all EXPLORE links */
+.mission-card .mission-link {
+  width: 100%;
+  margin-top: auto;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Home button position */
+.induction-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+
+/* Home button appearance */
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 180px;
+  padding: 16px 30px;
+
+  background: #ffbe87;
+  color: #230300;
+
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  clip-path: polygon(0 0, 90% 0, 100% 25%, 100% 100%, 10% 100%, 0 75%);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+/* Home button hover */
+.home-button:hover {
+  background: #fff3da;
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* When the button is clicked */
+.home-button:active {
+  transform: scale(0.95);
+}
+
+/* Keyboard navigation */
+.home-button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px #c80003;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 680px) {
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-card {
+    min-height: 320px;
+  }
+
+  .induction-actions {
+    margin-top: 30px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .home-button {
+    transition: none;
+  }
+
+  .home-button:hover,
+  .home-button:active {
+    transform: none;
+  }
+}
+
+/* =================================
+   FIRST DEFENCE NAVIGATION
+   ================================= */
+
+/* Clickable homepage card */
+
+.overview-link {
+  display: flex;
+  flex-direction: column;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.overview-link:hover {
+  transform: translateY(-6px);
+  border-color: #ffbe87;
+
+  box-shadow: 0 0 30px rgba(255, 190, 135, 0.15);
+}
+
+.overview-explore {
+  margin-top: auto;
+  padding-top: 20px;
+
+  color: #ffbe87;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* Induction Set navigation buttons */
+
+.induction-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.induction-actions .primary-button {
+  min-width: 200px;
+}
+
+/* =================================
+   FIRST LINE OF DEFENCE PAGE
+   ================================= */
+
+.defence-page {
+  text-align: center;
+}
+
+/* Main heading */
+
+.defence-heading h1 {
+  font-size: clamp(36px, 6vw, 76px);
+  font-weight: 900;
+  letter-spacing: -2px;
+
+  line-height: 1.1;
+  margin: 20px 0 12px;
+
+  color: #fff3da;
+}
+
+.defence-heading p {
+  font-size: 22px;
+  color: #e4ccc0;
+}
+
+/* Cinematic animation area */
+
+.defence-arena {
+  position: relative;
+
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 40px auto 20px;
+
+  overflow: hidden;
+
+  background: radial-gradient(ellipse at 70% 50%, #541510, #230300 75%);
+
+  border: 1px solid #754038;
+  border-radius: 20px;
+
+  box-shadow: 0 0 60px rgba(200, 0, 3, 0.12);
+}
+
+/* Responsive SVG */
+
+.defence-arena svg {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  image-rendering: pixelated;
+}
+
+/* Animation status text */
+
+.defence-status {
+  min-height: 60px;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  color: #ffbe87;
+
+  margin: 20px auto;
+}
+
+/* Replay button */
+
+#replay-defence {
+  border: none;
+  cursor: pointer;
+}
+
+/* Bottom navigation */
+
+.defence-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 24px;
+  margin-top: 45px;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 680px) {
+  .defence-heading h1 {
+    letter-spacing: -1px;
+  }
+
+  .defence-heading p {
+    font-size: 18px;
+  }
+
+  .defence-status {
+    font-size: 16px;
+  }
+
+  .induction-actions,
+  .defence-actions {
+    gap: 14px;
+  }
+
+  .induction-actions .primary-button {
+    min-width: 140px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-link:hover {
+    transform: none;
+  }
+}
+
+/* =================================
+   COMPACT FIRST DEFENCE LAYOUT
+   ================================= */
+
+/* Reduce unnecessary page spacing */
+
+.defence-page {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* Main animation box */
+
+.defence-arena {
+  width: 100%;
+  max-width: 1100px;
+
+  padding: 20px;
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+/* Compact heading */
+
+.defence-arena .defence-heading h1 {
+  font-size: clamp(26px, 4vw, 48px);
+  line-height: 1.1;
+
+  margin: 0 0 8px;
+}
+
+/* Heading explanation */
+
+.defence-arena .defence-heading p {
+  font-size: 18px;
+  line-height: 1.4;
+
+  margin: 0 0 10px;
+}
+
+/* Responsive animation size */
+
+.defence-arena svg {
+  display: block;
+
+  width: 100%;
+  max-width: 850px;
+
+  height: clamp(120px, 30vh, 300px);
+
+  margin: 0 auto;
+}
+
+/* Changing explanation */
+
+.defence-arena .defence-status {
+  font-size: 18px;
+  line-height: 1.4;
+
+  min-height: 2.8em;
+  margin: 8px auto;
+}
+
+/* Replay button */
+
+.defence-arena #replay-defence {
+  padding: 12px 24px;
+  margin: 5px auto;
+}
+
+/* Navigation buttons */
+
+.defence-actions {
+  margin-top: 20px;
+  gap: 20px;
+}
+
+/* Smaller laptop screens */
+
+@media (max-height: 800px) {
+  .defence-arena {
+    padding: 15px;
+  }
+
+  .defence-arena svg {
+    height: 25vh;
+  }
+
+  .defence-arena .defence-heading h1 {
+    font-size: 32px;
+  }
+
+  .defence-arena .defence-status {
+    font-size: 16px;
+  }
+
+  .defence-actions {
+    margin-top: 15px;
+  }
+}
+
+/* Mobile screens */
+
+@media (max-width: 680px) {
+  .defence-arena .defence-heading h1 {
+    font-size: 26px;
+  }
+
+  .defence-arena .defence-heading p,
+  .defence-arena .defence-status {
+    font-size: 16px;
+  }
+}
+/* =================================
+   FIRST DEFENCE LAYOUT REFINEMENT
+   ================================= */
+
+/* Main page spacing */
+
+.defence-page {
+  padding-top: 25px;
+  padding-bottom: 60px;
+}
+
+/* Smaller title */
+
+.defence-page .defence-heading h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+
+  margin: 0 0 10px;
+}
+
+/* Subtitle */
+
+.defence-page .defence-heading p {
+  font-size: 18px;
+  margin: 0 0 15px;
+}
+
+/* Animation box */
+
+.defence-arena {
+  width: 100%;
+  max-width: 950px;
+
+  padding: 25px;
+  margin: 0 auto;
+
+  box-sizing: border-box;
+}
+
+/* Animation dimensions */
+
+.defence-arena svg {
+  width: 100%;
+  height: clamp(180px, 32vh, 320px);
+
+  max-width: 800px;
+
+  display: block;
+  margin: 0 auto;
+}
+
+/* Animation explanation */
+
+.defence-page .defence-status {
+  font-size: 18px;
+  line-height: 1.5;
+
+  min-height: 2.5em;
+  margin: 12px auto;
+}
+
+/* Smaller replay button */
+
+#replay-defence {
+  font-size: 14px;
+  padding: 14px 25px;
+  margin: 10px auto 0;
+}
+
+/* Move navigation buttons further down */
+
+.defence-actions {
+  margin-top: 100px;
+  margin-bottom: 40px;
+  gap: 24px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 680px) {
+  .defence-arena {
+    padding: 15px;
+  }
+
+  .defence-page .defence-heading h1 {
+    font-size: 28px;
+  }
+
+  .defence-page .defence-heading p,
+  .defence-page .defence-status {
+    font-size: 16px;
+  }
+
+  .defence-actions {
+    margin-top: 60px;
+  }
+}
+
+/* FIRST DEFENCE FINAL LAYOUT */
+
+.defence-page {
+  padding-top: 20px;
+  padding-bottom: 60px;
+}
+
+/* Main box */
+
+.defence-page .defence-arena {
+  width: 100%;
+  max-width: 1000px;
+  padding: 24px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Smaller title */
+
+.defence-page .defence-heading h1 {
+  font-size: clamp(26px, 3.5vw, 40px);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+/* Subtitle */
+
+.defence-page .defence-heading p {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+/* Animation */
+
+#defence-scene {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 35vh, 340px);
+  margin: 0 auto;
+}
+
+/* Changing explanation */
+
+.defence-page .defence-status {
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 2.8em;
+  margin: 10px auto;
+}
+
+/* Replay button */
+
+#replay-defence {
+  font-size: 14px;
+  padding: 12px 24px;
+  margin: 10px auto;
+}
+
+/* Navigation further down */
+
+.defence-page .defence-actions {
+  margin-top: 120px;
+  margin-bottom: 40px;
+  gap: 24px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 680px) {
+  .defence-page .defence-arena {
+    padding: 15px;
+  }
+
+  .defence-page .defence-heading h1 {
+    font-size: 26px;
+  }
+
+  .defence-page .defence-status {
+    font-size: 16px;
+  }
+}
+/* First Defence - Final Sizing */
+
+/* Smaller title */
+.defence-page .defence-heading h1 {
+  font-size: 22px !important;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+}
+
+/* Subtitle */
+.defence-page .defence-heading p {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+/* Animation size */
+#defence-scene {
+  height: clamp(150px, 34vh, 280px);
+}
+
+/* Explanation */
+.defence-page .defence-status {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: 3em;
+  margin: 12px auto;
+}
+
+/* Smaller Replay button */
+#replay-defence {
+  font-size: 12px;
+  min-height: 40px;
+  padding: 10px 20px;
+  letter-spacing: 1px;
+  margin: 5px auto;
+}
+
+/* Navigation buttons further down */
+.defence-page .defence-actions {
+  margin-top: 120px;
+}
+/* Final typography refinement */
+
+.defence-page .defence-heading h1 {
+    font-size: 26px !important;
+    font-weight: 900;
+}
+
+.defence-page .defence-status {
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFBE87;
+}
+/* =================================
+   FIRST DEFENCE FULL-SCREEN LAYOUT
+   ================================= */
+
+/* Maximize the available page width */
+
+.learning.defence-page {
+    width: 100%;
+    max-width: none;
+
+    padding: 12px 2% 60px;
+    margin: 0;
+}
+
+/* Full-screen cinematic box */
+
+.defence-page .defence-arena {
+    width: 100%;
+    max-width: none;
+
+    height: max(400px, calc(100svh - 88px));
+
+    padding: 20px;
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-rows:
+        auto
+        minmax(0, 1fr)
+        auto
+        auto;
+
+    align-items: center;
+    justify-items: center;
+
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+/* Balanced title size */
+
+.defence-page .defence-heading h1 {
+    font-size: 28px !important;
+    font-weight: 900;
+    line-height: 1.2;
+
+    margin: 0 0 8px;
+}
+
+/* Subtitle */
+
+.defence-page .defence-heading p {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Maximize the animation area */
+
+.defence-page #defence-scene {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+
+    margin: 0;
+}
+
+/* Readable explanation */
+
+.defence-page .defence-status {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    min-height: 3em;
+    max-width: 90%;
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Replay button */
+
+.defence-page #replay-defence {
+    font-size: 14px;
+    min-height: 44px;
+
+    padding: 12px 25px;
+    margin: 0;
+}
+
+/* Navigation below the first screen */
+
+.defence-page .defence-actions {
+    margin-top: 80px;
+    margin-bottom: 40px;
+    gap: 24px;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 680px) {
+
+    .learning.defence-page {
+        padding: 12px 3% 40px;
+    }
+
+    .defence-page .defence-arena {
+        height: auto;
+        padding: 15px;
+
+        grid-template-rows: auto;
+    }
+
+    .defence-page #defence-scene {
+        height: auto;
+        aspect-ratio: 2 / 1;
+    }
+
+    .defence-page .defence-heading h1 {
+        font-size: 24px !important;
+    }
+
+    .defence-page .defence-status {
+        font-size: 16px;
+    }
+
+}
+
+/* =================================
+   THREE-COLUMN DEFENCE ARENA
+   ================================= */
+
+.defence-page .defence-stage {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 3fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    gap: 20px;
+}
+
+
+/* LEFT AND RIGHT PANELS */
+
+.defence-side {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 24px 15px;
+
+    background: rgba(35, 3, 0, 0.6);
+
+    border: 1px solid rgba(255, 190, 135, 0.2);
+    border-radius: 16px;
+
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* PANEL LABEL */
+
+.defence-side .side-label {
+    display: block;
+
+    font-family: monospace;
+    font-size: 12px;
+
+    color: #FFBE87;
+
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+
+/* SVG ILLUSTRATIONS */
+
+.defence-side img {
+    display: block;
+
+    width: 85px;
+    height: 85px;
+
+    object-fit: contain;
+
+    margin: 25px auto;
+
+    animation: sideFloat 4s ease-in-out infinite;
+}
+
+
+/* PANEL TITLES */
+
+.defence-side h2 {
+    color: #FFF3DA;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    margin: 10px 0;
+}
+
+
+/* PANEL EXPLANATIONS */
+
+.defence-side p {
+    color: #E4CCC0;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* FLOATING SVG ANIMATION */
+
+@keyframes sideFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+/* PANEL HOVER EFFECT */
+
+.defence-side:hover {
+    transform: translateY(-4px);
+
+    border-color: #FFBE87;
+
+    box-shadow:
+        0 0 30px rgba(255, 190, 135, 0.12);
+}
+
+
+/* CENTRAL ANIMATION */
+
+.defence-page .defence-stage #defence-scene {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-width: none;
+    max-height: none;
+}
+
+
+/* SMALLER SCREENS */
+
+@media (max-width: 800px) {
+
+    .defence-page .defence-arena {
+        height: auto;
+        grid-template-rows: auto;
+    }
+
+    .defence-page .defence-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+        gap: 12px;
+    }
+
+    .outside-panel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .inside-panel {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .defence-page .defence-stage #defence-scene {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        height: auto;
+        aspect-ratio: 2 / 1;
+    }
+
+    .defence-side {
+        padding: 12px;
+    }
+
+    .defence-side img {
+        width: 50px;
+        height: 50px;
+        margin: 10px auto;
+    }
+
+    .defence-side h2 {
+        font-size: 16px;
+    }
+
+    .defence-side p {
+        font-size: 13px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .defence-side img {
+        animation: none;
+    }
+
+    .defence-side:hover {
+        transform: none;
+    }
+
+}
+/* Body tissue illustration */
+
+.inside-panel img {
+    width: 100%;
+    max-width: 140px;
+    height: 100px;
+    object-fit: contain;
+}
+
+/* =================================
+   EXPLORE AND REPLAY BUTTONS
+   ================================= */
+
+.defence-lesson-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.defence-lesson-actions .primary-button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 12px 24px;
+    border: none;
+}
+
+
+/* =================================
+   FIRST DEFENCE LESSON PAGE
+   ================================= */
+
+.learning.lesson-page {
+    width: 100%;
+    max-width: none;
+    padding: 20px 4% 60px;
+}
+
+
+/* MAIN TITLE */
+
+.lesson-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.lesson-heading h1 {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 900;
+    color: #FFF3DA;
+    line-height: 1.2;
+    margin: 0;
+}
+
+
+/* TWO-COLUMN LAYOUT */
+
+.lesson-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 3fr);
+
+    align-items: center;
+    gap: clamp(20px, 4vw, 60px);
+
+    max-width: 1350px;
+    margin: 0 auto;
+}
+
+
+/* =================================
+   PORTRAIT VIDEO
+   ================================= */
+
+.lesson-video-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.lesson-video-panel video {
+
+    width: min(100%, 360px, 40vh);
+
+    aspect-ratio: 9 / 16;
+
+    object-fit: contain;
+
+    background: #100201;
+
+    border: 1px solid #754038;
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 40px rgba(200, 0, 3, 0.18);
+}
+
+#replay-lesson {
+    border: none;
+    font-size: 13px;
+    min-height: 42px;
+    padding: 12px 20px;
+}
+
+
+/* =================================
+   CHECKLIST PANEL
+   ================================= */
+
+.lesson-checklist {
+
+    width: 100%;
+
+    padding: clamp(16px, 2.5vw, 30px);
+
+    background: linear-gradient(
+        145deg,
+        #47100D,
+        #230300
+    );
+
+    border: 1px solid #754038;
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.lesson-checklist h2 {
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #FFF3DA;
+    margin: 0 0 12px;
+}
+
+.lesson-instruction {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #E4CCC0;
+    margin: 0 0 12px;
+}
+
+.check-reminder {
+    color: #FFBE87;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+
+/* CHECKLIST GROUP */
+
+.check-group {
+    border: none;
+    padding: 0;
+    margin: 0 0 16px;
+    min-width: 0;
+}
+
+.check-group legend {
+    color: #FFBE87;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+
+/* INDIVIDUAL CHECKBOX ROW */
+
+.check-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+
+    background: rgba(255, 190, 135, 0.04);
+
+    border: 1px solid #754038;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.check-item:hover {
+    background: rgba(255, 190, 135, 0.10);
+    border-color: #FFBE87;
+    transform: translateX(3px);
+}
+
+.check-item input {
+
+    appearance: none;
+
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    border: 2px solid #FFBE87;
+    border-radius: 4px;
+
+    background: transparent;
+
+    display: grid;
+    place-content: center;
+
+    cursor: pointer;
+    margin: 0;
+}
+
+.check-item span {
+    color: #FFF3DA;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+
+/* CHECK MARK */
+
+.check-item input:checked {
+    background: #FFBE87;
+}
+
+.check-item input:checked::after {
+    content: "✓";
+    color: #230300;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.check-item input:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+
+/* COMPLETED CHECKBOX ROW */
+
+.check-item:has(input:checked) {
+    background: rgba(255, 190, 135, 0.12);
+    border-color: #FFBE87;
+}
+
+.check-item input:checked + span {
+    color: #FFBE87;
+}
+
+
+/* =================================
+   LEARNING PROGRESS
+   ================================= */
+
+.lesson-progress {
+    margin-top: 16px;
+}
+
+.progress-information {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 14px;
+    color: #E4CCC0;
+
+    margin-bottom: 8px;
+}
+
+#progress-count {
+    color: #FFBE87;
+    font-weight: 800;
+}
+
+#lesson-progress-bar {
+    appearance: none;
+
+    display: block;
+    width: 100%;
+    height: 8px;
+
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: #100201;
+}
+
+#lesson-progress-bar::-webkit-progress-bar {
+    background: #100201;
+}
+
+#lesson-progress-bar::-webkit-progress-value {
+    background: #FFBE87;
+    border-radius: 20px;
+}
+
+#lesson-progress-bar::-moz-progress-bar {
+    background: #FFBE87;
+    border-radius: 20px;
+}
+
+
+/* =================================
+   LOCKED AND UNLOCKED BUTTON
+   ================================= */
+
+#lesson-lock-message {
+    text-align: center;
+    font-size: 13px;
+    color: #E4CCC0;
+    margin: 15px 0 0;
+}
+
+#next-defence[hidden] {
+    display: none;
+}
+
+#next-defence {
+    text-align: center;
+    margin-top: 20px;
+    animation: unlockDefence 0.5s ease both;
+}
+
+.completion-message {
+    color: #FFBE87;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+#next-defence .primary-button {
+    width: 100%;
+    font-size: 15px;
+    box-shadow: 0 0 30px #FFBE8733;
+}
+
+@keyframes unlockDefence {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* BOTTOM NAVIGATION */
+
+.lesson-page .defence-actions {
+    margin-top: 80px;
+}
+
+
+/* MOBILE RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .lesson-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .lesson-video-panel video {
+        width: min(100%, 320px);
+    }
+
+    .lesson-checklist {
+        padding: 20px;
+    }
+
+    .lesson-page .defence-actions {
+        margin-top: 40px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #next-defence {
+        animation: none;
+    }
+
+    .check-item:hover {
+        transform: none;
+    }
+
+}
