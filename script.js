@@ -388,3 +388,103 @@
     });
   });
 })();
+
+// =================================
+// SECOND DEFENCE LEARNING CHECKLIST
+// =================================
+
+(() => {
+  // Find the second defence checklist
+
+  const checklist = document.getElementById("second-defence-checklist");
+
+  // Only run on the second defence lesson page
+
+  if (!checklist) return;
+
+  // Select all checkboxes
+
+  const checkboxes = checklist.querySelectorAll('input[type="checkbox"]');
+
+  // Select progress bar
+
+  const progressBar = document.getElementById("second-progress-bar");
+
+  // Select progress counter
+
+  const progressCount = document.getElementById("second-progress-count");
+
+  // Select hidden quiz button
+
+  const nextDefence = document.getElementById("second-next-defence");
+
+  // Select locked message
+
+  const lockMessage = document.getElementById("second-lock-message");
+
+  // Count all checkboxes
+
+  const total = checkboxes.length;
+
+  progressBar.max = total;
+
+  // =================================
+  // UPDATE LEARNING PROGRESS
+  // =================================
+
+  function updateProgress() {
+    const checked = Array.from(checkboxes).filter((box) => box.checked).length;
+
+    // Update progress bar
+
+    progressBar.value = checked;
+
+    // Update progress counter
+
+    progressCount.textContent = `${checked} / ${total}`;
+
+    // Check whether all boxes are completed
+
+    const completed = total > 0 && checked === total;
+
+    // Show or hide quiz button
+
+    nextDefence.hidden = !completed;
+
+    // Show or hide locked message
+
+    lockMessage.hidden = completed;
+  }
+
+  // Detect checkbox changes
+
+  checkboxes.forEach((box) => {
+    box.addEventListener("change", updateProgress);
+  });
+
+  // Set initial progress
+
+  updateProgress();
+
+  // Update when returning to the page
+
+  window.addEventListener("pageshow", updateProgress);
+
+  // =================================
+  // REPLAY SECOND DEFENCE VIDEO
+  // =================================
+
+  const video = document.getElementById("second-defence-video");
+
+  const replayButton = document.getElementById("replay-second-lesson");
+
+  replayButton.addEventListener("click", async () => {
+    try {
+      video.currentTime = 0;
+
+      await video.play();
+    } catch (error) {
+      console.warn("Video could not be played:", error);
+    }
+  });
+})();

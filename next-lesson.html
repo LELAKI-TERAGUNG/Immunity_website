@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Level Up | Immunity</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="script.js" defer></script>
+  </head>
+
+  <body class="page-inner page-level-up">
+    <!-- WEBSITE HEADER -->
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Immunity home">
+          <img class="logo" src="assets/logo.svg" alt="" />
+
+          <span class="brand-reveal">
+            <span class="brand-name"> IMMUNITY </span>
+          </span>
+        </a>
+
+        <span class="header-note"> CHAPTER 11 / BIOLOGY </span>
+      </div>
+    </header>
+
+    <!-- LEVEL UP TRANSITION PAGE -->
+
+    <main id="main" class="level-up-main">
+      <section class="level-up-stage">
+        <!-- BACKGROUND RINGS -->
+
+        <div class="level-ring level-ring-outer" aria-hidden="true"></div>
+
+        <div class="level-ring level-ring-inner" aria-hidden="true"></div>
+
+        <!-- CENTRE CONTENT -->
+
+        <div class="level-up-content">
+          <!-- PIXEL ARROW -->
+
+          <svg
+            class="level-up-icon"
+            viewBox="0 0 64 64"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              d="M28 2H36V10H44V18H52V26H40V38H24V26H12V18H20V10H28Z"
+              fill="#FFBE87"
+            />
+
+            <path d="M28 42H36V48H44V56H36V62H28V56H20V48H28Z" fill="#C80003" />
+
+            <path d="M28 10H36V18H44V22H32V32H28V22H20V18H28Z" fill="#FFF3DA" />
+          </svg>
+
+          <!-- MAIN QUESTION -->
+
+          <h1>
+            ARE YOU READY FOR
+
+            <span>THE NEXT LEVEL?</span>
+          </h1>
+
+          <!-- LEVEL UP BUTTON -->
+
+          <button
+            type="button"
+            id="levelUpButton"
+            class="primary-button level-up-button"
+          >
+            LEVEL UP ↑
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="site-footer">
+      <span>IMMUNITY IN HUMANS</span>
+
+      <button type="button" class="sound-toggle" aria-pressed="true">
+        Sound: on
+      </button>
+    </footer>
+
+    <script>
+      window.addEventListener(
+        "click",
+        function (event) {
+          const button = event.target.closest("#levelUpButton");
+
+          if (!button) return;
+
+          event.preventDefault();
+          event.stopImmediatePropagation();
+
+          if (button.disabled) return;
+
+          button.disabled = true;
+
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            window.location.href = "level-two.html";
+            return;
+          }
+
+          const rect = button.getBoundingClientRect();
+
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+
+          const overlay = document.createElement("div");
+
+          overlay.id = "levelWhiteOverlay";
+
+          overlay.style.cssText = `
+            position: fixed;
+            inset: 0;
+            background: #FFFFFF;
+            z-index: 2147483647;
+            clip-path: circle(0px at ${x}px ${y}px);
+        `;
+
+          document.documentElement.appendChild(overlay);
+
+          overlay.animate(
+            [
+              {
+                clipPath: `circle(0px at ${x}px ${y}px)`,
+              },
+              {
+                clipPath: `circle(150vmax at ${x}px ${y}px)`,
+              },
+            ],
+            {
+              duration: 1400,
+              easing: "cubic-bezier(0.65, 0, 0.2, 1)",
+              fill: "forwards",
+            },
+          );
+
+          setTimeout(function () {
+            window.location.href = "level-two.html";
+          }, 1450);
+        },
+        true,
+      );
+
+      window.addEventListener("pageshow", function () {
+        document.getElementById("levelWhiteOverlay")?.remove();
+
+        document.getElementById("levelUpButton").disabled = false;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Third Defence Mechanisms | Immunity</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="script.js" defer></script>
+  </head>
+
+  <body class="page-inner">
+    <!-- WEBSITE HEADER -->
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Immunity home">
+          <img class="logo" src="assets/logo.svg" alt="" />
+
+          <span class="brand-reveal">
+            <span class="brand-name"> IMMUNITY </span>
+          </span>
+        </a>
+
+        <span class="header-note"> CHAPTER 11 / BIOLOGY </span>
+      </div>
+    </header>
+
+    <!-- MAIN LEARNING PAGE -->
+
+    <main id="main">
+      <section class="learning lesson-page second-lesson-page">
+        <!-- PAGE TITLE -->
+
+        <div class="lesson-heading">
+          <h1>Third Line of Defence</h1>
+        </div>
+
+        <!-- TWO-COLUMN LAYOUT -->
+
+        <div class="lesson-layout">
+          <!-- LEFT SIDE: PORTRAIT VIDEO -->
+
+          <div class="lesson-video-panel">
+            <video
+              id="second-defence-video"
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Third line of defence educational video"
+            >
+              <source src="assets/third-defence-video.mp4" type="video/mp4" />
+
+              Your browser does not support video playback.
+            </video>
+
+            <button
+              id="replay-second-lesson"
+              class="primary-button"
+              type="button"
+            >
+              ↻ REPLAY VIDEO
+            </button>
+          </div>
+
+          <!-- RIGHT SIDE: CHECKLIST -->
+
+          <div class="lesson-checklist" id="second-defence-checklist">
+            <h2>Check your understanding.</h2>
+
+            <p class="lesson-instruction">
+              Check all the boxes to proceed to the next step. Make sure you
+              understand all the concepts. If you are unsure, replay the video.
+            </p>
+
+            <p class="check-reminder">Only check if you understand.</p>
+
+            <!-- THIRD DEFENCE CHECKLIST -->
+
+            <fieldset class="check-group">
+              <legend>The Third Line of Defence</legend>
+
+              <!-- ANTIBODY -->
+
+              <label class="check-item">
+                <input type="checkbox" />
+
+                <span>ANTIBODY</span>
+              </label>
+
+              <!-- MEMORY CELL -->
+
+              <label class="check-item">
+                <input type="checkbox" />
+
+                <span>MEMORY CELL</span>
+              </label>
+            </fieldset>
+
+            <!-- LEARNING PROGRESS -->
+
+            <div class="lesson-progress">
+              <div class="progress-information">
+                <span>Learning progress</span>
+
+                <span id="second-progress-count"> 0 / 2 </span>
+              </div>
+
+              <progress
+                id="second-progress-bar"
+                aria-label="Learning progress"
+                value="0"
+                max="2"
+              ></progress>
+            </div>
+
+            <!-- LOCKED MESSAGE -->
+
+            <p id="second-lock-message" aria-live="polite">
+              🔒 Complete all the boxes to unlock the quiz.
+            </p>
+
+            <!-- HIDDEN QUIZ BUTTON -->
+
+            <div id="second-next-defence" hidden>
+              <p class="completion-message" role="status">
+                ✓ All concepts completed!
+              </p>
+
+              <a href="third-defence-quiz.html" class="primary-button">
+                TEST YOURSELF →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+
+        <div class="defence-actions">
+          <a href="third-defence.html" class="primary-button"> ← BACK </a>
+
+          <a href="index.html" class="primary-button"> HOME </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="site-footer">
+      <span>IMMUNITY IN HUMANS</span>
+
+      <button type="button" class="sound-toggle" aria-pressed="true">
+        Sound: on
+      </button>
+    </footer>
+  </body>
+</html>
