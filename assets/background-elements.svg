@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <title>Immunity decorative elements — transparent overlay</title>
+  <desc>Antibodies, cells, pathogens and subtle decorative details on a transparent canvas.</desc>
+  <defs>
+    <g id="antibody" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-27-25l8-8L0-14l19-19 8 8L6-4v36H-6V-4Z" />
+      <path d="M-21-20l8-8m26 0 8 8" />
+    </g>
+    <g id="cell" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-43C15-45 17-36 28-34S46-15 43-3 47 18 34 27 19 44 5 42-13 48-26 37-44 21-42 8-48-12-38-24-17-42 0-43Z" />
+      <path d="M-17-8C-14-23 6-24 8-11 9-3 24 0 20 12 16 23 3 20-3 14-8 9-23 10-17-8Z" />
+      <circle cx="-25" cy="18" r="3" /><circle cx="25" cy="-16" r="3" />
+    </g>
+    <g id="microbe" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle r="25" /><path d="M0-25v-10M0 25v10M-25 0h-10M25 0h10M-18-18l-7-7M18 18l7 7M18-18l7-7M-18 18l-7 7" />
+      <circle cx="-7" cy="-7" r="4" /><circle cx="8" cy="7" r="5" /><circle cx="-9" cy="12" r="2" />
+    </g>
+    <g id="blood" fill="none" stroke="currentColor" stroke-width="2"><ellipse rx="27" ry="17" /><ellipse rx="13" ry="7" /></g>
+    <pattern id="dots" width="56" height="56" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#FFBE87" opacity=".07" /></pattern>
+    </defs>
+  <rect width="1440" height="900" fill="url(#dots)" />
+  <g fill="none" stroke="#C80003" opacity=".13" stroke-width="1.5">
+    <circle cx="-65" cy="70" r="245" /><circle cx="-65" cy="70" r="286" />
+    <circle cx="1495" cy="830" r="245" /><circle cx="1495" cy="830" r="286" />
+  </g>
+  <g color="#FFBE87">
+    <use xlink:href="#antibody" transform="translate(120 160) rotate(-25) scale(1.35)" opacity=".21" />
+    <use xlink:href="#antibody" transform="translate(1325 390) rotate(27) scale(1.05)" opacity=".16" />
+    <use xlink:href="#antibody" transform="translate(325 805) rotate(22) scale(.83)" opacity=".15" />
+    <use xlink:href="#cell" transform="translate(1250 118) rotate(15) scale(1.65)" opacity=".17" />
+    <use xlink:href="#cell" transform="translate(125 705) rotate(-28) scale(1.28)" opacity=".16" />
+    <use xlink:href="#blood" transform="translate(1370 675) rotate(-33) scale(.9)" opacity=".12" />
+    <use xlink:href="#blood" transform="translate(290 87) rotate(28) scale(.8)" opacity=".12" />
+  </g>
+  <g color="#C80003">
+    <use xlink:href="#microbe" transform="translate(1330 790) rotate(14) scale(1.55)" opacity=".34" />
+    <use xlink:href="#microbe" transform="translate(40 430) rotate(-10) scale(1.2)" opacity=".28" />
+    <use xlink:href="#blood" transform="translate(1135 840) rotate(32) scale(1.2)" opacity=".26" />
+    <use xlink:href="#blood" transform="translate(1110 50) rotate(-20)" opacity=".23" />
+  </g>
+  <g fill="#FFBE87" opacity=".14"><circle cx="195" cy="355" r="3" /><circle cx="80" cy="565" r="2" /><circle cx="370" cy="140" r="2" /><circle cx="1220" cy="270" r="3" /><circle cx="1360" cy="520" r="2" /><circle cx="1180" cy="710" r="2" /><circle cx="230" cy="850" r="3" /></g>
+  </svg>

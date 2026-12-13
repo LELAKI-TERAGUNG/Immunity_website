@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Human immunity outline logo</title>
+  <desc id="desc">A red shield outline surrounding a white-filled Y-shaped antibody, with dark brown and peach outlines. Transparent background.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="shield" d="M64 9 111 29V56C111 82 95 103 64 119 33 103 17 82 17 56V29Z" stroke="#C80003" stroke-width="6"/>
+    <path id="antibody" fill="#FFFFFF" d="M39 38 47 30 64 47 81 30 89 38 70 57V87H58V57Z" stroke="#230300" stroke-width="4"/>
+    <path id="binding-sites" d="m39 38 8-8m34 0 8 8" stroke="#FFBE87" stroke-width="4"/>
+  </g>
+</svg>
