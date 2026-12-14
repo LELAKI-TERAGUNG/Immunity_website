@@ -1,139 +1,389 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Test Yourself | Immunity</title>
-
-    <link rel="stylesheet" href="style.css">
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101827" />
+    <title>Biology Challenge | First Line of Defence</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="first-defence-quiz.css" />
     <script src="script.js" defer></script>
-
-</head>
-
-<body class="page-inner">
-
-    <!-- WEBSITE HEADER -->
-
+    <script src="first-defence-quiz.js" defer></script>
+  </head>
+  <body class="page-inner first-quiz-page">
     <header class="site-header">
-
-        <div class="header-inner">
-
-            <a class="brand"
-               href="index.html"
-               aria-label="Immunity home">
-
-                <img class="logo"
-                     src="assets/logo.svg"
-                     alt="">
-
-                <span class="brand-reveal">
-
-                    <span class="brand-name">
-                        IMMUNITY
-                    </span>
-
-                </span>
-
-            </a>
-
-            <span class="header-note">
-                CHAPTER 11 / BIOLOGY
-            </span>
-
-        </div>
-
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Immunity home">
+          <img class="logo" src="assets/logo.svg" alt="" />
+          <span class="brand-reveal"
+            ><span class="brand-name">IMMUNITY</span></span
+          >
+        </a>
+        <span class="header-note">CHAPTER 11 / BIOLOGY</span>
+      </div>
     </header>
+    <main id="main" class="first-quiz-main">
+      <div class="quiz-shell">
+        <header class="qz-hero">
+          <div class="qz-eyebrow">
+            DEFENCE 01 <span> / </span> KNOWLEDGE MISSION
+          </div>
+          <h1>
+            Biology Challenge —
+            <span>First Line of Defence</span>
+          </h1>
+          <p>Form 4 Biology | Chapter 11: Immunity in Human</p>
+          <div class="mission-meta">
+            <span>3 stages</span><span>8 questions</span><span>11 marks</span>
+          </div>
+        </header>
+        <div class="progress-row">
+          <span id="progressText" aria-live="polite"
+            >0/8 questions completed</span
+          ><span id="stageText">Stage 1 of 3</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Questions completed"
+          aria-valuemin="0"
+          aria-valuemax="8"
+          aria-valuenow="0"
+        >
+          <div id="progressBar"></div>
+        </div>
+        <noscript
+          ><p class="quiz-notice">
+            Enable JavaScript to use this quiz.
+          </p></noscript
+        >
 
-
-    <!-- MAIN QUIZ PAGE -->
-
-    <main id="main">
-
-        <section class="learning quiz-page">
-
-            <!-- QUIZ TITLE -->
-
-            <div class="quiz-heading">
-
-                <h1>Test Yourself</h1>
-
-                <p>First Line of Defence</p>
-
+        <!-- PAGE 1: two multiple-choice questions. No answer bank here. -->
+        <section class="quiz-stage" data-stage="0" aria-labelledby="easyTitle">
+          <div class="section-heading">
+            <div>
+              <p class="qz-eyebrow">SECTION A / EASY</p>
+              <h2 id="easyTitle" tabindex="-1">Objective questions</h2>
+              <p>Choose one answer for each question.</p>
             </div>
-
-
-            <!-- FUTURE QUIZ AREA -->
-
-            <div id="first-defence-quiz"
-                 class="quiz-content">
-
-                <!-- Quiz questions will be added here later -->
-
-            </div>
-
-
-            <!-- SECOND DEFENCE BUTTON -->
-
-            <div class="quiz-next">
-
-                <a href="second-defence.html"
-                   class="primary-button">
-
-                    2ND DEFENCE →
-
-                </a>
-
-            </div>
-
-
-            <!-- BOTTOM NAVIGATION -->
-
-            <div class="defence-actions">
-
-                <a href="first-defence-lesson.html"
-                   class="primary-button">
-
-                    ← BACK
-
-                </a>
-
-                <a href="index.html"
-                   class="primary-button">
-
-                    HOME
-
-                </a>
-
-            </div>
-
+            <span class="mark-label">2 MARKS</span>
+          </div>
+          <fieldset class="question-card mcq-card" data-question="q1">
+            <legend class="sr-only">Question 1</legend>
+            <div class="question-number">QUESTION 1 <span>1 MARK</span></div>
+            <p class="question-prompt">
+              Which of the following best describes the function of the first
+              line of defence in the human body?
+            </p>
+            <div class="mcq-grid" id="q1Options"></div>
+            <details class="clue">
+              <summary>✧ CLUE</summary>
+              <p>
+                Think about what happens before a pathogen gets inside the body.
+              </p>
+            </details>
+            <p class="question-feedback" id="q1Feedback" hidden></p>
+          </fieldset>
+          <fieldset class="question-card mcq-card" data-question="q2">
+            <legend class="sr-only">Question 2</legend>
+            <div class="question-number">QUESTION 2 <span>1 MARK</span></div>
+            <p class="question-prompt">
+              Which substance found in tears and saliva helps destroy bacteria?
+            </p>
+            <div class="mcq-grid" id="q2Options"></div>
+            <details class="clue">
+              <summary>✧ CLUE</summary>
+              <p>
+                Look for an enzyme found in body secretions, rather than a blood
+                protein.
+              </p>
+            </details>
+            <p class="question-feedback" id="q2Feedback" hidden></p>
+          </fieldset>
+          <div class="stage-actions">
+            <a class="btn btn-secondary" href="first-defence-lesson.html"
+              >← BACK TO LESSON</a
+            ><button type="button" class="btn btn-primary" data-next="1">
+              NEXT: MEDIUM →
+            </button>
+          </div>
         </section>
 
+        <!-- PAGE 2: five matching items, seven draggable choices. -->
+        <section
+          class="quiz-stage"
+          data-stage="1"
+          aria-labelledby="mediumTitle"
+          hidden
+        >
+          <div class="section-heading">
+            <div>
+              <p class="qz-eyebrow">SECTION B / MEDIUM</p>
+              <h2 id="mediumTitle" tabindex="-1">Mix and match</h2>
+              <p>
+                Match each structure or substance with its function. Two choices
+                will be left over.
+              </p>
+            </div>
+            <span class="mark-label">5 MARKS</span>
+          </div>
+          <div class="page-layout">
+            <aside class="bank-panel">
+              <div class="bank-heading">
+                <h3>ANSWER BANK</h3>
+                <span id="bankCount" class="bank-count">7</span>
+              </div>
+              <p class="bank-help">
+                Drag using ⠿, or tap a choice and then a blank. Used choices
+                stay visible. Drop a choice here to return it.
+              </p>
+              <div
+                id="answerBank"
+                class="answer-bank"
+                aria-label="Answer choices"
+              ></div>
+              <div class="bank-tools">
+                <span id="selectionText" aria-live="polite"
+                  >No answer selected</span
+                ><button type="button" id="returnSelected" disabled>
+                  ↶ Return selected
+                </button>
+              </div>
+            </aside>
+            <div class="matching-content">
+              <div class="match-heading">
+                <span>STRUCTURE / SUBSTANCE</span><span>FUNCTION</span>
+              </div>
+              <div id="matchList" class="match-list"></div>
+              <details class="clue dark-clue">
+                <summary>✧ CLUE</summary>
+                <p>
+                  Separate physical barriers, trapping mechanisms, movements and
+                  chemical defences. Ask whether each structure can actually
+                  perform the function described.
+                </p>
+              </details>
+            </div>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-secondary" data-go="0">
+              ← EASY</button
+            ><button type="button" class="btn btn-primary" data-next="2">
+              NEXT: HARD →
+            </button>
+          </div>
+        </section>
+
+        <!-- PAGE 3: real-life KBAT short essay, four marks. -->
+        <section
+          class="quiz-stage"
+          data-stage="2"
+          aria-labelledby="hardTitle"
+          hidden
+        >
+          <div class="section-heading">
+            <div>
+              <p class="qz-eyebrow">SECTION C / HARD</p>
+              <h2 id="hardTitle" tabindex="-1">KBAT · Apply your knowledge</h2>
+              <p>Use what you have learned to solve a real-life problem.</p>
+            </div>
+            <span class="mark-label">4 MARKS</span>
+          </div>
+          <article class="question-card essay-card">
+            <div class="question-number">QUESTION 8 <span>4 MARKS</span></div>
+
+            <!-- REAL-LIFE APPLICATION SCENARIO -->
+
+            <div class="scenario">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect
+                    x="5"
+                    y="17"
+                    width="38"
+                    height="14"
+                    rx="7"
+                    transform="rotate(-45 24 24)"
+                  />
+
+                  <rect x="18" y="18" width="12" height="12" rx="2" />
+
+                  <path d="M22 22h4 M24 20v4" />
+                </svg>
+              </span>
+
+              <div>
+                <p class="scenario-label">REAL-LIFE SCENARIO</p>
+
+                <h3>An unexpected injury</h3>
+
+                <p>
+                  While carrying out a classroom activity, Amir accidentally
+                  cuts his hand with a pair of scissors. The injury causes an
+                  opening in his skin and bleeding.
+                </p>
+              </div>
+            </div>
+
+            <p class="question-prompt">
+              Explain how the injury affects the first line of defence and how
+              another mechanism of the first line of defence helps prevent
+              further entry of pathogens into his body.
+            </p>
+            <label for="essayAnswer" class="essay-label"
+              >Your short essay</label
+            >
+            <textarea
+              id="essayAnswer"
+              rows="7"
+              maxlength="3000"
+              placeholder="Write your answer in your own words…"
+            ></textarea>
+            <div class="essay-meta">
+              <span>Use complete sentences. Aim for 4 clear ideas.</span
+              ><span id="wordCount">0 words</span>
+            </div>
+            
+<!-- KBAT GUIDED CLUES -->
+
+<details class="clue">
+
+    <summary>✧ NEED A CLUE?</summary>
+
+    <div class="essay-clues">
+
+        <strong>Think about these questions:</strong>
+
+        <ol>
+
+            <li>
+                What happens to the body's
+                protective barrier when the
+                skin is cut?
+            </li>
+
+            <li>
+                What can enter the body
+                through the opening?
+            </li>
+
+            <li>
+                What naturally happens to
+                the blood after bleeding
+                for a short period?
+            </li>
+
+            <li>
+                How does this process protect
+                the body from further invasion?
+            </li>
+
+        </ol>
+
+    </div>
+
+</details>
+
+            </details>
+            <p class="marking-note">
+              The essay is provisionally marked using keywords and related
+              phrases. Your teacher can review the meaning and award the final
+              mark.
+            </p>
+          </article>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-secondary" data-go="1">
+              ← MEDIUM</button
+            ><button type="button" class="btn btn-primary" id="submitBtn">
+              ✓ SUBMIT ANSWERS
+            </button>
+          </div>
+        </section>
+
+        <p
+          id="quizNotice"
+          class="quiz-notice"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <!-- Only visible after final submission. -->
+        <section
+          id="resultPanel"
+          class="result-panel"
+          aria-labelledby="scoreText"
+          hidden
+        >
+          <p class="qz-eyebrow">MISSION REPORT / FIRST DEFENCE</p>
+          <div class="result-header">
+            <div>
+              <h2 id="scoreText">YOUR SCORE: 0/11</h2>
+              <p id="performanceText"></p>
+            </div>
+            <div id="scorePercent" class="score-percent"></div>
+          </div>
+          <div id="sectionScores" class="section-scores"></div>
+          <div class="essay-review">
+            <h3>Question 8 · Marking scheme</h3>
+            <p>
+              Each marking point is worth one mark. Automatic matches are only a
+              guide; valid alternative phrasing may require teacher review.
+            </p>
+            <div id="rubricResults"></div>
+            <details>
+
+    <summary>View model answer</summary>
+
+    <p>
+
+        The injury damages the skin,
+        which acts as a physical barrier.
+
+        This allows pathogens such as
+        bacteria and viruses to enter
+        the body through the wound.
+
+        The mechanism of blood clotting
+        is activated.
+
+        A blood clot forms and seals
+        the wound, preventing further
+        entry of pathogens.
+
+    </p>
+
+</details>
+          </div>
+<p class="result-detail">
+    Use the Back and Next buttons to review
+    or change your answers. Submit again
+    to update your score.
+</p>
+          <a class="btn btn-primary" href="second-defence.html"
+            >2ND DEFENCE →</a
+          >
+        </section>
+        <div class="quiz-bottom">
+          <button type="button" id="resetBtn">↻ RESET QUIZ</button
+          ><a href="index.html">HOME</a>
+        </div>
+      </div>
     </main>
-
-
-    <!-- WEBSITE FOOTER -->
-
     <footer class="site-footer">
-
-        <span>IMMUNITY IN HUMANS</span>
-
-        <button type="button"
-                class="sound-toggle"
-                aria-pressed="true">
-
-            Sound: on
-
-        </button>
-
+      <span>IMMUNITY IN HUMANS</span
+      ><button type="button" class="sound-toggle" aria-pressed="true">
+        Sound: on
+      </button>
     </footer>
-
-</body>
-
+    <!-- Reused cinematic entrance and brief stage transitions. -->
+    <div id="quizArrival" class="quiz-arrival" aria-hidden="true">
+      <span>DEFENCE 01</span><strong>CHALLENGE UNLOCKED</strong><i></i>
+    </div>
+  </body>
 </html>
