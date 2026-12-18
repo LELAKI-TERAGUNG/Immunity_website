@@ -1,0 +1,336 @@
+
+/* === 16-BIT PIXEL-ART FANTASY RPG THEME === */
+:root {
+  --rpg-blue: #1565c0;
+  --rpg-blue-dark: #0d47a1;
+  --rpg-black: #212121;
+  --rpg-yellow: #fdd835;
+  --rpg-red: #e53935;
+  --rpg-bg: #0f172a;
+  --rpg-panel: #162447;
+  --rpg-card: #f8fafc;
+}
+
+body {
+  background-color: var(--rpg-bg);
+  background-image:
+    linear-gradient(rgba(21, 101, 192, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 101, 192, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  margin: 0;
+  padding: 1rem;
+}
+
+#second-line-quiz {
+  font-family: "Chakra Petch", "Segoe UI", sans-serif;
+  max-width: 920px;
+  margin: 1.5rem auto;
+  padding: 1.75rem;
+  background: var(--rpg-panel);
+  color: #f1f5f9;
+  border: 4px solid var(--rpg-black);
+  box-shadow:
+    inset 0 0 0 4px var(--rpg-blue),
+    8px 8px 0 var(--rpg-black);
+}
+
+/* RPG Quest Header */
+.rpg-banner {
+  background: var(--rpg-blue);
+  border: 4px solid var(--rpg-black);
+  box-shadow:
+    inset 0 0 0 3px var(--rpg-yellow),
+    6px 6px 0 var(--rpg-black);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.rpg-badge {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.65rem;
+  background: var(--rpg-red);
+  color: #ffffff;
+  padding: 0.4rem 0.75rem;
+  border: 3px solid var(--rpg-black);
+  box-shadow: 3px 3px 0 var(--rpg-black);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.rpg-banner h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--rpg-yellow);
+  text-shadow: 3px 3px 0 var(--rpg-black);
+  margin: 0 0 0.6rem 0;
+}
+
+.rpg-banner p {
+  margin: 0;
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+/* Stage Headings */
+#second-line-quiz h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--rpg-yellow);
+  text-shadow: 2px 2px 0 var(--rpg-black);
+  border-bottom: 4px solid var(--rpg-yellow);
+  padding-bottom: 0.6rem;
+  margin-top: 2.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.stage-tag {
+  background: var(--rpg-red);
+  color: #ffffff;
+  font-size: 0.65rem;
+  padding: 0.35rem 0.6rem;
+  border: 3px solid var(--rpg-black);
+  box-shadow: 3px 3px 0 var(--rpg-black);
+  text-shadow: none;
+}
+
+.quiz-subtitle {
+  color: #cbd5e1;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+/* RPG Dialog Question Cards */
+.question-card {
+  background: var(--rpg-card);
+  color: var(--rpg-black);
+  border: 4px solid var(--rpg-black);
+  box-shadow:
+    inset 0 0 0 3px var(--rpg-blue),
+    6px 6px 0 var(--rpg-black);
+  padding: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.question-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--rpg-blue);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dashed #cbd5e1;
+}
+
+.pixel-frame {
+  border: 4px solid var(--rpg-black);
+  box-shadow: 4px 4px 0 var(--rpg-blue);
+  background: var(--rpg-black);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+/* 16:9 Landscape Images for True / False Questions */
+.scene-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 280px;
+  object-fit: contain;
+  image-rendering: auto;
+  margin: 0 auto;
+}
+
+/* True / False RPG Buttons */
+.tf-options {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tf-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border: 3px solid var(--rpg-black);
+  background: #e2e8f0;
+  box-shadow: 4px 4px 0 var(--rpg-black);
+  cursor: pointer;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+  color: var(--rpg-black);
+  transition:
+    transform 0.1s ease,
+    background 0.1s ease;
+}
+
+.tf-options label:hover {
+  background: var(--rpg-yellow);
+  transform: translate(-1px, -1px);
+}
+
+.tf-options input[type="radio"] {
+  accent-color: var(--rpg-blue);
+  transform: scale(1.2);
+}
+
+/* Fill in the Blank Inputs */
+.blank-input {
+  border: 3px solid var(--rpg-black);
+  border-bottom: 4px solid var(--rpg-blue);
+  background: #fffde7;
+  padding: 0.3rem 0.55rem;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rpg-black);
+  width: 155px;
+  text-align: center;
+  margin: 0.15rem 0.2rem;
+}
+
+.blank-input:focus {
+  outline: none;
+  background: #fff59d;
+  border-color: var(--rpg-blue);
+}
+
+/* Essay Textarea */
+.essay-box {
+  width: 100%;
+  min-height: 110px;
+  padding: 0.85rem;
+  border: 3px solid var(--rpg-black);
+  box-shadow: inset 3px 3px 0 #cbd5e1;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+  box-sizing: border-box;
+  margin-top: 0.5rem;
+  background: #ffffff;
+  color: var(--rpg-black);
+}
+
+.essay-box:focus {
+  outline: none;
+  border-color: var(--rpg-blue);
+}
+
+/* RPG Action Buttons */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.quiz-btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  background: var(--rpg-yellow);
+  color: var(--rpg-black);
+  border: 3px solid var(--rpg-black);
+  box-shadow: 4px 4px 0 var(--rpg-black);
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  margin-top: 0.75rem;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.quiz-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--rpg-black);
+}
+
+.quiz-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--rpg-black);
+}
+
+.quiz-btn.secondary {
+  background: var(--rpg-red);
+  color: #ffffff;
+}
+
+.quiz-btn.scroll-btn {
+  background: var(--rpg-blue);
+  color: #ffffff;
+}
+
+/* Battle Feedback &amp; Quest Scroll */
+.feedback {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--rpg-black);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: none;
+}
+
+.feedback.correct {
+  display: block;
+  background: #dcfce7;
+  color: #14532d;
+  box-shadow: 4px 4px 0 #16a34a;
+}
+
+.feedback.incorrect {
+  display: block;
+  background: #fee2e2;
+  color: #7f1d1d;
+  box-shadow: 4px 4px 0 var(--rpg-red);
+}
+
+.model-answer {
+  display: none;
+  margin-top: 0.9rem;
+  padding: 1rem 1.15rem;
+  background: #fffde7;
+  border: 3px solid var(--rpg-black);
+  box-shadow: 4px 4px 0 var(--rpg-yellow);
+  font-size: 0.95rem;
+  color: var(--rpg-black);
+}
+
+#score-banner {
+  display: none;
+  margin-top: 1.5rem;
+  padding: 1.15rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--rpg-blue);
+  border: 4px solid var(--rpg-black);
+  box-shadow:
+    inset 0 0 0 3px var(--rpg-yellow),
+    6px 6px 0 var(--rpg-black);
+  color: var(--rpg-yellow);
+  text-align: center;
+}
+
+[hidden]{display:none!important}
+.site-nav{max-width:920px;margin:auto;padding:.5rem;display:flex;justify-content:space-between;color:#cbd5e1;font:600 .75rem "Chakra Petch",sans-serif}
+.site-nav a{color:var(--rpg-yellow);text-decoration:none}
+.quest-progress{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;margin-bottom:1rem;color:#e2e8f0;font-weight:700}
+.quest-progress progress{grid-column:1/-1;width:100%;height:12px;accent-color:var(--rpg-yellow)}
+.quiz-stage.stage-enter{animation:stage-in .48s ease both}
+.quiz-stage.stage-leave{animation:stage-out .24s ease both}
+@keyframes stage-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes stage-out{to{opacity:0;transform:translateX(-18px)}}
+.blank-input{max-width:100%}.model-answer{line-height:1.6}#score-banner{white-space:pre-line}
+#quiz-finish{justify-content:center}#quiz-finish a{text-decoration:none}
+@media(max-width:600px){body{padding:.5rem}#second-line-quiz{padding:1rem;margin:.6rem auto}.rpg-banner h1{font-size:.85rem}.question-card{padding:1rem}.blank-input{width:min(155px,100%)}}
+@media(prefers-reduced-motion:reduce){.quiz-stage.stage-enter,.quiz-stage.stage-leave{animation:none}}
+
+.model-answer:not([hidden]){display:block}.blank-input.answer-correct{border-color:#16a34a;background:#dcfce7}.blank-input.answer-incorrect{border-color:#e53935;background:#fee2e2}

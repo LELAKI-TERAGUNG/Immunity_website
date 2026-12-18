@@ -2,79 +2,426 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Test Yourself | Second Line of Defence</title>
-
-    <link rel="stylesheet" href="style.css" />
-
-    <script src="script.js" defer></script>
+    <title>Second Line of Defence — RPG Quest Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="second-defence-quiz.css" />
   </head>
+  <body>
+    <nav class="site-nav">
+      <a href="index.html">← IMMUNITY HOME</a
+      ><span>FORM 4 BIOLOGY · CHAPTER 11</span>
+    </nav>
 
-  <body class="page-inner">
-    <!-- WEBSITE HEADER -->
+    <section id="second-line-quiz">
+      <header class="rpg-banner">
+        <div class="rpg-badge">QUEST: SECOND LINE OF DEFENCE</div>
+        <h1>THE BATTLE WITHIN: SECOND LINE OF DEFENCE</h1>
+        <p>
+          Study the battle scenes, complete both trials and check your
+          biological knowledge.
+        </p>
+      </header>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="Immunity home">
-          <img class="logo" src="assets/logo.svg" alt="" />
-
-          <span class="brand-reveal">
-            <span class="brand-name"> IMMUNITY </span>
-          </span>
-        </a>
-
-        <span class="header-note"> CHAPTER 11 / BIOLOGY </span>
+      <!-- PART 1: PICTURE-BASED TRUE OR FALSE -->
+      <div class="quest-progress">
+        <span id="stage-label">STAGE 1 OF 2</span
+        ><span id="progress-label">0 / 13 answers</span
+        ><progress id="quest-progress" max="13" value="0"></progress>
       </div>
-    </header>
+      <section
+        class="quiz-stage"
+        id="stage-one"
+        aria-labelledby="stage-one-title"
+      >
+        <h2 id="stage-one-title" tabindex="-1">
+          <span class="stage-tag">STAGE 1</span> Picture-Based True or False
+        </h2>
+        <p class="quiz-subtitle">
+          Inspect each RPG battle scene and decide whether the biological
+          statement is <strong>True</strong> or <strong>False</strong>.
+        </p>
 
-    <!-- MAIN QUIZ PAGE -->
-
-    <main id="main">
-      <section class="learning quiz-page">
-        <!-- QUIZ TITLE -->
-
-        <div class="quiz-heading">
-          <h1>Test Yourself</h1>
-
-          <p>Second Line of Defence</p>
+        <div
+          class="question-card"
+          data-tf="false"
+          data-exp="The second line of defence (fever, phagocytosis, and inflammation) is non-specific."
+        >
+          <div class="question-title">1. Pathogen Breaching Damaged Tissue</div>
+          <div class="pixel-frame">
+            <img
+              src="assets/scene1_pathogen_breach_v2_labelled.png"
+              alt="Pathogen breaching the damaged tissue wall"
+              class="scene-img"
+            />
+          </div>
+          <p>
+            <strong>Statement:</strong> Because the pathogen has breached the
+            skin, the second line of defence launches a
+            <strong>specific</strong> attack tailored only to that exact type of
+            microorganism.
+          </p>
+          <div class="tf-options">
+            <label
+              ><input type="radio" name="tf1" value="true" />
+              <span>TRUE</span></label
+            >
+            <label
+              ><input type="radio" name="tf1" value="false" />
+              <span>FALSE</span></label
+            >
+          </div>
+          <div class="feedback"></div>
         </div>
 
-        <!-- FUTURE QUIZ AREA -->
-
-        <div id="second-defence-quiz" class="quiz-content">
-          <!-- Quiz questions will be added here -->
+        <div
+          class="question-card"
+          data-tf="false"
+          data-exp="Histamine is a chemical mediator that causes blood capillaries to expand and increases their permeability to phagocytes; it does not digest pathogens."
+        >
+          <div class="question-title">
+            2. Histamine Release & amp; Capillary Dilation
+          </div>
+          <div class="pixel-frame">
+            <img
+              src="assets/scene2_histamine_dilation_labelled.png"
+              alt="Damaged tissue releasing histamine beside a widening blood vessel"
+              class="scene-img"
+            />
+          </div>
+          <p>
+            <strong>Statement:</strong> Histamine is a digestive enzyme that
+            directly dissolves invading pathogens on contact.
+          </p>
+          <div class="tf-options">
+            <label
+              ><input type="radio" name="tf2" value="true" />
+              <span>TRUE</span></label
+            >
+            <label
+              ><input type="radio" name="tf2" value="false" />
+              <span>FALSE</span></label
+            >
+          </div>
+          <div class="feedback"></div>
         </div>
 
-        <!-- THIRD DEFENCE BUTTON -->
-
-        <div class="quiz-next">
-          <a href="third-defence.html" class="primary-button">
-            3RD DEFENCE →
-          </a>
+        <div
+          class="question-card"
+          data-tf="false"
+          data-exp="Inside the phagosome, the pathogen is not yet destroyed; a lysosome must merge with the phagosome and secrete lysozyme to destroy and decompose it."
+        >
+          <div class="question-title">3. Formation of the Phagosome</div>
+          <div class="pixel-frame">
+            <img
+              src="assets/phagosome_formation.png"
+              alt="Phagocyte enclosing the pathogen inside a phagosome"
+              class="scene-img"
+            />
+          </div>
+          <p>
+            <strong>Statement:</strong> Once the pathogen is enclosed inside the
+            phagosome, it is already destroyed and no further action is needed
+            inside the cell.
+          </p>
+          <div class="tf-options">
+            <label
+              ><input type="radio" name="tf3" value="true" />
+              <span>TRUE</span></label
+            >
+            <label
+              ><input type="radio" name="tf3" value="false" />
+              <span>FALSE</span></label
+            >
+          </div>
+          <div class="feedback"></div>
         </div>
 
-        <!-- BOTTOM NAVIGATION -->
+        <div
+          class="question-card"
+          data-tf="true"
+          data-exp="Fever is a system-wide response that increases phagocytic activity to help fight infecting microorganisms."
+        >
+          <div class="question-title">4. Systemic Fever Response</div>
+          <div class="pixel-frame">
+            <img
+              src="assets/systemic_fever_response.png"
+              alt="Rising FEVER thermometer over the defending cells"
+              class="scene-img"
+            />
+          </div>
+          <p>
+            <strong>Statement:</strong> Fever is a system-wide response that
+            increases phagocytic activity to help fight infecting
+            microorganisms.
+          </p>
+          <div class="tf-options">
+            <label
+              ><input type="radio" name="tf4" value="true" />
+              <span>TRUE</span></label
+            >
+            <label
+              ><input type="radio" name="tf4" value="false" />
+              <span>FALSE</span></label
+            >
+          </div>
+          <div class="feedback"></div>
+        </div>
 
-        <div class="defence-actions">
-          <a href="second-defence-lesson.html" class="primary-button">
-            ← BACK
-          </a>
-
-          <a href="index.html" class="primary-button"> HOME </a>
+        <!-- PART 2: VIDEO-SITUATION FILL IN THE BLANK -->
+        <p id="stage-one-message" class="feedback" aria-live="polite"></p>
+        <div class="action-bar">
+          <button class="quiz-btn secondary" id="reset-quiz" type="button">
+            RETRY QUEST
+          </button>
+          <button class="quiz-btn" id="go-stage-two" type="button">
+            CONTINUE →
+          </button>
         </div>
       </section>
-    </main>
+      <section
+        class="quiz-stage"
+        id="stage-two"
+        aria-labelledby="stage-two-title"
+        hidden
+      >
+        <h2 id="stage-two-title" tabindex="-1">
+          <span class="stage-tag">STAGE 2</span> Video-Situation Fill in the
+          Blank
+        </h2>
+        <p class="quiz-subtitle">
+          Recall the events from the RPG adventure and enter the missing
+          biological terms.
+        </p>
 
-    <!-- WEBSITE FOOTER -->
+        <div class="question-card">
+          <div class="question-title">1. The Chemical Alarm</div>
+          <p>
+            In the video, the moment tissue is damaged, it releases a chemical
+            alarm called
+            <strong>(a)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="histamine"
+              placeholder="term (a)"
+            />, which causes nearby blood capillaries to <strong>(b)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="expand,widen,dilate"
+              placeholder="term (b)"
+            />
+            and become more permeable so phagocytes can reach the infected area.
+          </p>
+          <div class="feedback" id="fib-fb-1"></div>
+        </div>
 
-    <footer class="site-footer">
-      <span>IMMUNITY IN HUMANS</span>
+        <div class="question-card">
+          <div class="question-title">2. Capturing the Invader</div>
+          <p>
+            In the video, defender cells stretch out flexible membrane arms
+            called
+            <strong>(a)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="pseudopodia,pseudopodium"
+              placeholder="term (a)"
+            />
+            to envelop the invader. In human biology, two types of white blood
+            cells that act as phagocytes are
+            <strong>(b)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="neutrophils,neutrophil"
+              placeholder="term (b)"
+            />
+            and monocytes.
+          </p>
+          <div class="feedback" id="fib-fb-2"></div>
+        </div>
 
-      <button type="button" class="sound-toggle" aria-pressed="true">
-        Sound: on
-      </button>
-    </footer>
+        <div class="question-card">
+          <div class="question-title">3. Intracellular Digestion</div>
+          <p>
+            Watch the scene where an enzyme-filled sac called a
+            <strong>(a)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="lysosome"
+              placeholder="term (a)"
+            />
+            merges with the phagosome. Together they form a
+            <strong>(b)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="phagolysosome"
+              placeholder="term (b)"
+            />, and the enzyme <strong>(c)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="lysozyme"
+              placeholder="term (c)"
+            />
+            is secreted to destroy and decompose the pathogen.
+          </p>
+          <div class="feedback" id="fib-fb-3"></div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-title">4. Local vs. System-Wide Response</div>
+          <p>
+            At the end of the video, redness, swelling, and pain at a wound site
+            are visible signs of local
+            <strong>(a)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="inflammation"
+              placeholder="term (a)"
+            />, whereas the body turning up its "global thermostat" is a
+            system-wide response called <strong>(b)</strong>
+            <input
+              type="text"
+              class="blank-input"
+              data-answers="fever"
+              placeholder="term (b)"
+            />.
+          </p>
+          <div class="feedback" id="fib-fb-4"></div>
+        </div>
+
+        <!-- PART 3: VIDEO-SITUATION SHORT ESSAY -->
+        <h2>
+          <span class="stage-tag">BOSS STAGE</span> Video-Situation Short Essay
+        </h2>
+        <p class="quiz-subtitle">
+          Explain the biological mechanisms from the video, then open the Quest
+          Scroll to verify your answer.
+        </p>
+
+        <div class="question-card">
+          <div class="question-title">
+            1. Boss Trial — The Capture &amp; Digestion Scene (4 Marks)
+          </div>
+          <p>
+            In the video, you watch a phagocyte wrap its membrane arms around an
+            invader, trap it in a bubble, and dissolve it with enzymes from
+            another sac. Using the correct biological terms, describe the
+            <strong>four</strong> stages that happen from the moment the
+            phagocyte reaches the bacterium until the digested remains are
+            removed.
+          </p>
+          <textarea
+            class="essay-box"
+            placeholder="Enter your 4-stage battle report here..."
+          ></textarea>
+          <button
+            type="button"
+            class="quiz-btn scroll-btn"
+            onclick="toggleModelAnswer('essay-ans-1')"
+          >
+            OPEN QUEST SCROLL (MARKING GUIDE)
+          </button>
+          <div class="model-answer" id="essay-ans-1">
+            <strong>QUEST SCROLL — MARKING GUIDE (4 Marks):</strong>
+            <ol>
+              <li>
+                The phagocyte extends its <strong>pseudopodium</strong> towards
+                the bacterium and envelops it. <em>(1 mark)</em>
+              </li>
+              <li>
+                Bacterial ingestion forms a <strong>phagosome</strong>.
+                <em>(1 mark)</em>
+              </li>
+              <li>
+                The phagosome combines with a <strong>lysosome</strong> to form
+                a <strong>phagolysosome</strong>, and
+                <strong>lysozyme</strong> is secreted to destroy and decompose
+                the bacterium. <em>(1 mark)</em>
+              </li>
+              <li>
+                The phagocyte <strong>expels the remains</strong> of the
+                digested microorganism out of the cell. <em>(1 mark)</em>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-title">
+            2. Boss Trial — The Local Alarm vs. The Global Thermostat (4 Marks)
+          </div>
+          <p>
+            In the video, the body responds in two different ways: first by
+            triggering an alarm at the damaged tissue site, and later by turning
+            up the "global thermostat".<br />
+            <strong>(a)</strong> Name these <strong>two</strong> defence
+            mechanisms. <em>(2 marks)</em><br />
+            <strong>(b)</strong> Explain <strong>one</strong> key difference
+            between where and how these two mechanisms act in the body.
+            <em>(2 marks)</em>
+          </p>
+          <textarea
+            class="essay-box"
+            placeholder="Enter your answer for (a) and (b) here..."
+          ></textarea>
+          <button
+            type="button"
+            class="quiz-btn scroll-btn"
+            onclick="toggleModelAnswer('essay-ans-2')"
+          >
+            OPEN QUEST SCROLL (MARKING GUIDE)
+          </button>
+          <div class="model-answer" id="essay-ans-2">
+            <strong>QUEST SCROLL — MARKING GUIDE (4 Marks):</strong>
+            <ul>
+              <li>
+                <strong>(a)</strong> <strong>Inflammation</strong>
+                <em>(1 mark)</em> and <strong>Fever</strong> <em>(1 mark)</em>.
+              </li>
+              <li>
+                <strong>(b)</strong> <strong>Inflammation</strong> is an
+                immediate, <strong>local</strong> response at the damaged or
+                infected tissue area (causing swelling, redness, and pain as
+                capillaries expand and phagocytes accumulate), whereas
+                <strong>fever</strong> is a
+                <strong>system-wide</strong> increase in overall body
+                temperature that increases phagocytic activity to fight
+                infecting microorganisms. <em>(2 marks)</em>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button class="quiz-btn secondary" id="back-stage-one" type="button">
+            ← STAGE 1
+          </button>
+          <button class="quiz-btn" id="check-quiz" type="button">
+            CHECK ANSWERS
+          </button>
+          <button class="quiz-btn secondary" id="reset-quiz-two" type="button">
+            RETRY QUEST
+          </button>
+        </div>
+        <div id="score-banner" role="status" aria-live="polite"></div>
+        <div class="action-bar" id="quiz-finish" hidden>
+          <a class="quiz-btn" href="index.html">← HOME</a>
+          <a class="quiz-btn" href="third-defence.html">THIRD DEFENCE →</a>
+        </div>
+      </section>
+    </section>
+
+    <script src="second-defence-quiz.js"></script>
   </body>
 </html>
