@@ -1,80 +1,201 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Test Yourself | Third Line of Defence</title>
-
-    <link rel="stylesheet" href="style.css" />
-
-    <script src="script.js" defer></script>
-  </head>
-
-  <body class="page-inner">
-    <!-- WEBSITE HEADER -->
-
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="Immunity home">
-          <img class="logo" src="assets/logo.svg" alt="" />
-
-          <span class="brand-reveal">
-            <span class="brand-name"> IMMUNITY </span>
-          </span>
-        </a>
-
-        <span class="header-note"> CHAPTER 11 / BIOLOGY </span>
-      </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guild Trials | The Third Line of Defence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="third-defence-quiz.css">
+</head>
+<body>
+  <div class="guild-sitebar">
+    <a class="guild-home" href="index.html">IMMUNITY</a>
+    <button class="sound-toggle" type="button" aria-pressed="true">Sound: on</button>
+  </div>
+  <main class="page">
+    <header class="page-header">
+      <p class="eyebrow">ADVENTURERS' GUILD • KNOWLEDGE TRIAL</p>
+      <h1>The Third Line of Defence</h1>
+      <p class="subtitle">Form 4 Biology · Chapter 11: Immunity in Human</p>
     </header>
 
-    <!-- MAIN QUIZ PAGE -->
+    <div class="trial-progress" aria-label="Quiz progress">
+      <span id="trial-progress-text">Trial I of II</span>
+      <span id="progress-count">0 / 11 answers completed</span>
+      <progress id="quiz-progress" max="11" value="0" aria-label="Total answers completed"></progress>
+    </div>
 
-    <main id="main">
-      <section class="learning quiz-page">
-        <!-- QUIZ TITLE -->
+    <!-- Both trials are in this single HTML file. JavaScript switches views. -->
+    <div id="trial-one" class="trial-screen" aria-labelledby="part-a-title">
+    <section class="quiz-panel parchment-panel" aria-labelledby="part-a-title">
+      <svg class="parchment-art" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="paperA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d8bd8c"/>
+            <stop offset=".22" stop-color="#f1e2bd"/>
+            <stop offset=".55" stop-color="#e5cca0"/>
+            <stop offset=".78" stop-color="#f3e5c3"/>
+            <stop offset="1" stop-color="#c9a777"/>
+          </linearGradient>
+          <radialGradient id="stainA">
+            <stop offset="0" stop-color="#9b7442" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#9b7442" stop-opacity="0"/>
+          </radialGradient>
+          <g id="botanicalA" fill="none" stroke="#80613b" stroke-width="2.2" stroke-linecap="round">
+            <path d="M8 132 C28 78 70 38 132 8"/>
+            <path d="M28 101 C-2 91 0 60 25 52 C51 66 48 91 28 101Z"/>
+            <path d="M62 65 C45 35 65 9 92 16 C107 42 87 62 62 65Z"/>
+            <path d="M94 35 C111 8 143 12 149 39 C130 58 107 54 94 35Z"/>
+            <path d="M45 84 C71 81 83 104 65 124 C43 119 35 101 45 84Z"/>
+            <circle cx="28" cy="75" r="6"/><circle cx="78" cy="40" r="6"/><circle cx="124" cy="29" r="6"/>
+          </g>
+        </defs>
+        <rect width="1000" height="700" fill="url(#paperA)"/>
+        <ellipse cx="170" cy="250" rx="190" ry="125" fill="url(#stainA)"/>
+        <ellipse cx="820" cy="470" rx="230" ry="150" fill="url(#stainA)"/>
+        <ellipse cx="550" cy="80" rx="170" ry="80" fill="url(#stainA)"/>
+        <rect x="13" y="13" width="974" height="674" rx="10" fill="none" stroke="#79552e" stroke-width="4"/>
+        <rect x="25" y="25" width="950" height="650" rx="7" fill="none" stroke="#a17b49" stroke-width="1.5" stroke-dasharray="4 7"/>
+        <use href="#botanicalA" x="25" y="25"/>
+        <use href="#botanicalA" transform="translate(975 25) scale(-1 1)"/>
+        <use href="#botanicalA" transform="translate(25 675) scale(1 -1)"/>
+        <use href="#botanicalA" transform="translate(975 675) scale(-1 -1)"/>
+      </svg>
 
-        <div class="quiz-heading">
-          <h1>Test Yourself</h1>
-
-          <p>Third Line of Defence</p>
+      <div class="panel-content">
+        <div class="section-heading">
+          <span class="quest-number">TRIAL I · 5 MARKS</span>
+          <h2 id="part-a-title" tabindex="-1">The Matching Runes</h2>
+          <p>Click one clue on the left, then its matching answer on the right. You can change a connection at any time.</p>
         </div>
 
-        <!-- FUTURE QUIZ AREA -->
+        <div class="matching-area" id="matching-area">
+          <svg id="connection-lines" aria-hidden="true"></svg>
+          <div class="match-column">
+            <h3>Guild Clues</h3>
+            <button class="match-point left-point" data-id="1" type="button"><span class="point-id">1</span><span>Third line of defence</span></button>
+            <button class="match-point left-point" data-id="2" type="button"><span class="point-id">2</span><span>Antibodies</span></button>
+            <button class="match-point left-point" data-id="3" type="button"><span class="point-id">3</span><span>Lymphocytes</span></button>
+            <button class="match-point left-point" data-id="4" type="button"><span class="point-id">4</span><span>T lymphocytes</span></button>
+            <button class="match-point left-point" data-id="5" type="button"><span class="point-id">5</span><span>Memory cells</span></button>
+          </div>
 
-        <div id="third-defence-quiz" class="quiz-content">
-          <!-- Quiz questions will be added here -->
+          <div class="match-column">
+            <h3>Ancient Answers</h3>
+            <button class="match-point right-point" data-id="A" type="button"><span class="point-id">A</span><span>Accumulate in lymph nodes during infection.</span></button>
+            <button class="match-point right-point" data-id="B" type="button"><span class="point-id">B</span><span>Attack cells infected by pathogens.</span></button>
+            <button class="match-point right-point" data-id="C" type="button"><span class="point-id">C</span><span>Immune response activated when pathogens overcome the second line.</span></button>
+            <button class="match-point right-point" data-id="D" type="button"><span class="point-id">D</span><span>Combine specifically with a certain type of antigen.</span></button>
+            <button class="match-point right-point" data-id="E" type="button"><span class="point-id">E</span><span>Are stimulated to produce antibodies immediately when the same pathogen attacks again.</span></button>
+          </div>
         </div>
 
-        <!-- FINISH AND NEXT BUTTONS -->
+        <div class="match-footer">
+          <p id="match-status" aria-live="polite">Select a clue on the left to begin.</p>
+          <button class="small-button" id="undo-match" type="button">Undo last connection</button>
+        </div>
+      </div>
+    </section>
 
-        <div class="quiz-next">
-          <a href="index.html" class="primary-button"> FINISH → </a>
+      <div class="action-row">
+        <a href="third-defence-lesson.html" class="secondary-button">← BACK TO LESSON</a>
+        <button id="reset-btn" class="secondary-button" type="button">RESET QUEST</button>
+        <button id="next-trial" class="primary-button" type="button">TRIAL II →</button>
+      </div>
+    </div>
 
-          <a href="next-lesson.html" class="primary-button"> NEXT → </a>
+    <div id="trial-two" class="trial-screen" aria-labelledby="part-b-title" hidden>
+    <section class="quiz-panel parchment-panel part-b-panel" aria-labelledby="part-b-title">
+      <svg class="parchment-art" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="paperB" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#c9a777"/>
+            <stop offset=".3" stop-color="#efdfb9"/>
+            <stop offset=".68" stop-color="#e4c99a"/>
+            <stop offset="1" stop-color="#f1e3c1"/>
+          </linearGradient>
+          <g id="botanicalB" fill="none" stroke="#80613b" stroke-width="2.2">
+            <path d="M5 115 Q38 48 120 5"/>
+            <path d="M28 80 Q0 62 19 39 Q48 46 28 80Z"/>
+            <path d="M68 48 Q52 20 78 7 Q102 22 68 48Z"/>
+            <path d="M87 28 Q112 4 135 26 Q121 51 87 28Z"/>
+            <circle cx="23" cy="58" r="5"/><circle cx="85" cy="23" r="5"/>
+          </g>
+        </defs>
+        <rect width="1000" height="650" fill="url(#paperB)"/>
+        <g fill="#8e6838" opacity=".13">
+          <ellipse cx="170" cy="420" rx="180" ry="90"/>
+          <ellipse cx="820" cy="190" rx="190" ry="100"/>
+        </g>
+        <rect x="13" y="13" width="974" height="624" rx="10" fill="none" stroke="#79552e" stroke-width="4"/>
+        <rect x="25" y="25" width="950" height="600" rx="7" fill="none" stroke="#a17b49" stroke-width="1.5" stroke-dasharray="4 7"/>
+        <use href="#botanicalB" x="25" y="25"/>
+        <use href="#botanicalB" transform="translate(975 25) scale(-1 1)"/>
+        <use href="#botanicalB" transform="translate(25 625) scale(1 -1)"/>
+        <use href="#botanicalB" transform="translate(975 625) scale(-1 -1)"/>
+      </svg>
+
+      <div class="panel-content">
+        <div class="section-heading">
+          <span class="quest-number">TRIAL II · 6 MARKS</span>
+          <h2 id="part-b-title" tabindex="-1">The Lymphocyte Sorting Test</h2>
+          <p>Drag each card into the correct category, or select a card and choose a destination. Place three cards in each guild.</p>
         </div>
 
-        <!-- BOTTOM NAVIGATION -->
-
-        <div class="defence-actions">
-          <a href="third-defence-lesson.html" class="primary-button">
-            ← BACK
-          </a>
-
-          <a href="index.html" class="primary-button"> HOME </a>
+        <div class="card-pool-wrap">
+          <h3>Unclassified Scrolls <span id="pool-count">6 cards</span></h3>
+          <div class="card-pool" id="card-pool">
+            <button type="button" aria-pressed="false" class="drag-card" id="card4" draggable="true">Receives stimulation from T lymphocytes in the memory-cell response.</button>
+            <button type="button" aria-pressed="false" class="drag-card" id="card2" draggable="true">Stimulates B lymphocytes.</button>
+            <button type="button" aria-pressed="false" class="drag-card" id="card6" draggable="true">Memory cells respond to the same pathogen by producing antibodies immediately.</button>
+            <button type="button" aria-pressed="false" class="drag-card" id="card1" draggable="true">Attacks cells infected by pathogens.</button>
+            <button type="button" aria-pressed="false" class="drag-card" id="card5" draggable="true">Produces memory cells after stimulation by T lymphocytes.</button>
+            <button type="button" aria-pressed="false" class="drag-card" id="card3" draggable="true">Stimulates B lymphocytes to produce memory cells.</button>
+          </div>
         </div>
-      </section>
-    </main>
 
-    <!-- WEBSITE FOOTER -->
+        <div class="sort-controls">
+          <p id="sort-status" aria-live="polite">Select a scroll to move it, or drag it directly.</p>
+          <div class="sort-buttons">
+            <button type="button" class="small-button" data-move="B" disabled>Move to B guild</button>
+            <button type="button" class="small-button" data-move="T" disabled>Move to T guild</button>
+            <button type="button" class="small-button" data-move="pool" disabled>Return to scrolls</button>
+          </div>
+        </div>
 
-    <footer class="site-footer">
-      <span>IMMUNITY IN HUMANS</span>
+        <div class="drop-grid">
+          <div class="drop-zone-wrap">
+            <h3>B Lymphocyte Guild <span id="count-B">0 / 3 cards</span></h3>
+            <div class="drop-zone" id="drop-B" data-category="B">
+              <p class="drop-hint">Drop B lymphocyte cards here</p>
+            </div>
+          </div>
+          <div class="drop-zone-wrap">
+            <h3>T Lymphocyte Guild <span id="count-T">0 / 3 cards</span></h3>
+            <div class="drop-zone" id="drop-T" data-category="T">
+              <p class="drop-hint">Drop T lymphocyte cards here</p>
+            </div>
+          </div>
+        </div>
+        <p class="source-note">Note: The source describes the T-cell and B-cell/memory-cell process; some cards express connected steps rather than six separate functions.</p>
+      </div>
+    </section>
 
-      <button type="button" class="sound-toggle" aria-pressed="true">
-        Sound: on
-      </button>
-    </footer>
-  </body>
+      <div class="action-row">
+        <button class="secondary-button" id="back-trial" type="button">← TRIAL I</button>
+        <button class="primary-button" id="submit-btn" type="button">CHECK ANSWERS</button>
+        <button class="secondary-button" id="reset-part-two" type="button">RESET QUEST</button>
+      </div>
+      <section id="result" class="result-panel" aria-live="polite" hidden></section>
+      <div id="finish-actions" class="action-row" hidden>
+        <a href="index.html" class="secondary-button">HOME</a>
+        <a href="next-lesson.html" class="primary-button">NEXT →</a>
+      </div>
+    </div>
+    <footer>✦ THE ADVENTURERS' GUILD · KNOWLEDGE IS YOUR GREATEST WEAPON ✦</footer>
+  </main>
+  <script src="third-defence-quiz.js"></script>
+</body>
 </html>
